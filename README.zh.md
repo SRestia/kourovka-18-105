@@ -23,3 +23,5 @@ lake env python tools/verify.py
 若系统的 Python 3 命令为 `python3`，在最后一行替换即可。仓库固定 Lean 4.33.1 和 mathlib 提交。验证器在空目录中重编全部十个模块，分别按 $I^2$ 和“所有两元素乘积生成的理想”核对原题。最终定理 `Kourovka18105.wilson_solution` 与两次原题核对均只依赖 `propext`、`Classical.choice`、`Quot.sound`。[最终定理](proof/WilsonFinal.lean) · [十个源码哈希及公理输出](verification/lean-verification-stdout.txt) · [单文件证明与复算方法](standalone/README.md)
 
 本仓库由 SRestia 发布，数学推导和 Lean 代码由 Codex 协助完成。Claude Code 另在空目录中重编并独立核对了题面。2026 年 12 月 4 日的发布前复查在所查来源中未发现 18.105 的在先公开解答或形式化。[归属与复核](verification/provenance-and-review.md) · [查新范围与限制](verification/literature-check.md) · [English](README.md)
+
+首次公开提交已包含两份数学证明与完整 Lean 源码。从 GitHub 全新克隆后，在 Linux 上通过了模块构建、原题双重陈述核对、单文件逐字节重建和单文件直接编译。[首发提交](https://github.com/SRestia/kourovka-18-105/commit/44e4597d163889091f501b4cec37ff397624eff0) · [复算原始输出](verification/public-clone-linux.txt) Windows 也从 GitHub 重新克隆，通过模块构建、原题核验和单文件逐字节重建。[Windows 复算输出](verification/public-clone-windows.txt)

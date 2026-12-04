@@ -1,0 +1,72 @@
+Public-clone replay of commit 44e4597d163889091f501b4cec37ff397624eff0
+4 December 2026, Linux x86_64. Command output after dependency setup.
+
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+[exit 0]
+
+$ lake build
+✔ [2251/2261] Built WilsonRadicalGlue (6.5s)
+ℹ [2252/2261] Built WilsonRecursion (6.8s)
+info: proof/WilsonRecursion.lean:175:0: 'Kourovka18105.choose_away_from_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:176:0: 'Kourovka18105.exists_avoiding_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:177:0: 'Kourovka18105.exists_avoiding_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:178:0: 'Kourovka18105.exists_good_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:179:0: 'Kourovka18105.exists_good_finite_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:180:0: 'Kourovka18105.full_series_candidate_cardinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:181:0: 'Kourovka18105.exists_good_series_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonRecursion.lean:182:0: 'Kourovka18105.good_on_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2253/2261] Built WilsonStatement (8.1s)
+✔ [2254/2261] Built WilsonFiniteSlices (9.0s)
+ℹ [2255/2261] Built WilsonAssembly (2.7s)
+info: proof/WilsonAssembly.lean:172:0: 'Kourovka18105.linearSeries_coeff_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonAssembly.lean:173:0: 'Kourovka18105.sliceUsable_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonAssembly.lean:174:0: 'Kourovka18105.atPrime_of_slice_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonAssembly.lean:175:0: 'Kourovka18105.statement_of_slice_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonAssembly.lean:176:0: 'Kourovka18105.sopUsable_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonAssembly.lean:177:0: 'Kourovka18105.sopUsable_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: proof/WilsonAssembly.lean:178:0: 'Kourovka18105.atPrime_of_sop_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2256/2261] Built WilsonSopExtension (2.6s)
+✔ [2257/2261] Built WilsonDeformedAssembly (2.0s)
+ℹ [2258/2261] Built WilsonLinearSubst (2.2s)
+info: proof/WilsonLinearSubst.lean:95:0: 'Kourovka18105.parameterSlice_linearSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2259/2261] Built WilsonDeformedExtension (1.0s)
+ℹ [2260/2261] Built WilsonFinal (1.8s)
+info: proof/WilsonFinal.lean:16:0: 'Kourovka18105.wilson_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2261 jobs).
+[exit 0]
+
+$ lake env python3 tools/verify.py
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib
+0df444a360eaa60ab8c11dca51a86af692955474
+WilsonStatement.lean 2d9951e7a172b3c192d4951e53e39ba4de8bf7d1df96358243e5bffadf8fc221
+WilsonRecursion.lean 21a72e074f8a2d8ec0a805d7a2791e558a490e9aba1a30018746dc6f43d169da
+WilsonAssembly.lean f9bd393c10235137b261cf5aa5ff45c18d66ce007d112c1b35af96e107d7a6fc
+WilsonFiniteSlices.lean 677ff2b83a08642715a799359fa66c833386f29a278800bd26a768e9e39a27ee
+WilsonRadicalGlue.lean 03c1529c90a93bf22073a76f76a56365bfe377c38ff384d4df6cfe467560e2bf
+WilsonSopExtension.lean bc5f6f86545ae50508643161a78a2e3e2c0c2a513514009e5e8f4f94032f6855
+WilsonDeformedAssembly.lean 0272feb90b4fda098b295559779ba2d6ea3b8897ab0481a9419e7872c75abfb3
+WilsonDeformedExtension.lean 69fb1cf74513b982b79090d77055d1f9cfc85929698709f088fc11275b84d7f7
+WilsonLinearSubst.lean 80302531d9eba57597d6d5a6c1d1ac27fd15fe9fcec50ee004d8d721278d7fb5
+WilsonFinal.lean d6cb3deab4060bdb1df540ce57f18a71b8205f975e8555c1a39275ed84b1e83c
+Kourovka18105.wilson_solution [Classical.choice, Quot.sound, propext]
+WilsonCheckedAnswer [Classical.choice, Quot.sound, propext]
+WilsonCheckedProducts [Classical.choice, Quot.sound, propext]
+Wilson's full statement checked.
+[exit 0]
+
+$ python3 standalone/build.py --check
+Wilson18105.lean  76772 bytes  SHA-256 f197de67283a64e2134cf01dba48cc66d6a228e70ec63760c7b2482f297d6373
+[exit 0]
+
+$ lake env lean -DwarningAsError=true standalone/Wilson18105.lean
+'Kourovka18105.wilson_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonCheckedAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonCheckedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+
+$ git status --short
+[exit 0]
+Finished: 2026-12-04T13:41:24+08:00
+All four public-clone checks exited 0.
