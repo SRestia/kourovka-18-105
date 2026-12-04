@@ -1,5 +1,7 @@
 # Kourovka Notebook 18.105 的肯定解答
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24828360.svg)](https://doi.org/10.5281/zenodo.24828360)
+
 对任意素数 $p$，令 $R$ 为 $\mathbf F_p$ 上可数多个交换变量的全系数形式幂级数环，每个有限支撑单项式的系数都可任取。令 $I$ 是零常数项的极大理想。John S. Wilson 所问的抽象理想 $U$ 存在，并且满足
 
 $$
@@ -8,7 +10,7 @@ $$
 
 构造为每个 $f\in I$ 选取一个一次形式 $L_f$，再令 $U$ 由全部 $f-L_f^p$ 生成。这样 $f$ 模 $U$ 都是 $p$ 次方。证明的关键是选取这些关系时，使每个有限子集生成的理想都避开 $x_1$。于是 $x_1\in I\setminus U$，同时 $U+I^p=I$。[Wilson 原题，第 138 页](https://arxiv.org/pdf/1401.0300v51#page=138) · [中文完整推导](docs/proof.zh.md)
 
-有限代入证明已经形式化。另一份证明采用 Erman、Sam、Snowden 的分次多项式环定理，通过逐次开 $p$ 次根分离任意有限组关系。[英文论文 PDF](paper/wilson-18-105.pdf) · [TeX 源文件](paper/wilson-18-105.tex) · [分次坐标证明](docs/graded-proof.md)
+有限代入证明已经形式化。另一份证明采用 Erman、Sam、Snowden 的分次多项式环定理，通过逐次开 $p$ 次根分离任意有限组关系。[英文论文 PDF](paper/wilson-18-105.pdf) · [TeX 源文件](paper/wilson-18-105.tex) · 预印本：[doi:10.5281/zenodo.24828360](https://doi.org/10.5281/zenodo.24828360) · [分次坐标证明](docs/graded-proof.md)
 
 ## 从克隆的仓库复算
 
