@@ -1,0 +1,25 @@
+# Kourovka Notebook 18.105 的肯定解答
+
+对任意素数 $p$，令 $R$ 为 $\mathbf F_p$ 上可数多个交换变量的全系数形式幂级数环，每个有限支撑单项式的系数都可任取。令 $I$ 是零常数项的极大理想。John S. Wilson 所问的抽象理想 $U$ 存在，并且满足
+
+$$
+U\subsetneq I,\qquad U+I^2=I.
+$$
+
+构造为每个 $f\in I$ 选取一个一次形式 $L_f$，再令 $U$ 由全部 $f-L_f^p$ 生成。这样 $f$ 模 $U$ 都是 $p$ 次方。证明的关键是选取这些关系时，使每个有限子集生成的理想都避开 $x_1$。于是 $x_1\in I\setminus U$，同时 $U+I^p=I$。[Wilson 原题，第 138 页](https://arxiv.org/pdf/1401.0300v51#page=138) · [中文完整推导](docs/proof.zh.md)
+
+有限代入证明已经形式化。另一份证明采用 Erman、Sam、Snowden 的分次多项式环定理，通过逐次开 $p$ 次根分离任意有限组关系。[英文论文 PDF](paper/wilson-18-105.pdf) · [TeX 源文件](paper/wilson-18-105.tex) · [分次坐标证明](docs/graded-proof.md)
+
+## 从克隆的仓库复算
+
+安装 Git、elan 和 Python 3 后，在仓库根目录运行
+
+```sh
+lake exe cache get
+lake build
+lake env python tools/verify.py
+```
+
+若系统的 Python 3 命令为 `python3`，在最后一行替换即可。仓库固定 Lean 4.33.1 和 mathlib 提交。验证器在空目录中重编全部十个模块，分别按 $I^2$ 和“所有两元素乘积生成的理想”核对原题。最终定理 `Kourovka18105.wilson_solution` 与两次原题核对均只依赖 `propext`、`Classical.choice`、`Quot.sound`。[最终定理](proof/WilsonFinal.lean) · [十个源码哈希及公理输出](verification/lean-verification-stdout.txt) · [单文件证明与复算方法](standalone/README.md)
+
+本仓库由 SRestia 发布，数学推导和 Lean 代码由 Codex 协助完成。Claude Code 另在空目录中重编并独立核对了题面。2026 年 12 月 4 日的发布前复查在所查来源中未发现 18.105 的在先公开解答或形式化。[归属与复核](verification/provenance-and-review.md) · [查新范围与限制](verification/literature-check.md) · [English](README.md)
