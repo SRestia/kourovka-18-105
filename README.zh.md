@@ -1,4 +1,4 @@
-# Kourovka Notebook 18.105 的肯定解答
+# Kourovka 18.105 · Wilson 的无穷变量形式幂级数理想问题：肯定解答
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24828360.svg)](https://doi.org/10.5281/zenodo.24828360)
 

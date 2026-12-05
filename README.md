@@ -1,8 +1,8 @@
-# An affirmative answer to Kourovka Notebook Problem 18.105
+# Kourovka 18.105 — an affirmative answer to Wilson’s formal power series ideal problem
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24828360.svg)](https://doi.org/10.5281/zenodo.24828360)
 
-For every prime $p$, John S. Wilson's question has an affirmative answer. Let $R$ be the ring of power series in countably many commuting variables over $\mathbf F_p$, allowing an arbitrary coefficient for every monomial of finite support. Let $I$ be its maximal ideal of series with zero constant term. There exists an abstract ideal $U$ such that
+**Answer to Kourovka Notebook Problem 18.105 (John S. Wilson): yes, for every prime $p$.** Let $R$ be the ring of power series in countably many commuting variables over $\mathbf F_p$, allowing an arbitrary coefficient for every monomial of finite support. Let $I$ be its maximal ideal of series with zero constant term. There exists an abstract ideal $U$ such that
 
 $$
 U \subsetneq I \qquad\text{and}\qquad U+I^2=I.
